@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A 12-volt bench experiment. Swap a load, predict the current and reveal the meter. An interactive engineering study by Form Studio.">
+  <title>A change of resistance · Form Studio</title>
+  <link rel="stylesheet" href="bench.css">
+  <script defer src="bench.js"></script>
+</head>
+<body>
+  <header class="mast"><span>Form Studio</span><span>Bench notes</span></header>
+  <main>
+    <section class="intro" aria-labelledby="title">
+      <h1 id="title">A change of<br><em>resistance.</em></h1>
+      <div><p>A 12-volt supply drives one resistor. If you double the resistance, where will the needle settle?</p>
+      <a href="#loads">Try the experiment <span aria-hidden="true">↘</span></a></div>
+    </section>
+    <section class="bench" aria-label="Interactive DC test bench">
+      <div class="instrument">
+        <div class="instrument-label"><span>Moving-coil ammeter</span><span>0–4 A · DC</span></div>
+        <svg class="dial" viewBox="0 0 460 268" role="img" aria-labelledby="meterTitle">
+          <title id="meterTitle">Current is 2.00 amperes.</title>
+          <rect x="1" y="1" width="458" height="266" rx="14" fill="#e7e7d7" stroke="#8e948a" stroke-width="2"/>
+          <path d="M14 219 C112 240 348 240 446 219" stroke="#a6ab9f" fill="none"/>
+          <g id="scale" fill="none"></g>
+          <text x="230" y="152" text-anchor="middle" class="dial-amp">A</text>
+          <text x="230" y="173" text-anchor="middle" class="dial-caption">AMPERES</text>
+          <g id="needle"><path d="M228 224 L230 58 L232 224 Z" fill="#a63d25"/></g>
+          <circle cx="230" cy="224" r="12" fill="#374239"/><circle cx="230" cy="224" r="5" fill="#a2a69a"/>
+        </svg>
+        <div class="readout"><div><small>Meter reading</small><strong id="reading">2.00 <span>A</span></strong></div>
+          <div class="terminals" aria-hidden="true"><i>−</i><i>+</i></div></div>
+      </div>
+      <div class="worktop">
+        <div class="circuit">
+          <svg viewBox="0 0 320 150" role="img" aria-labelledby="circuitTitle">
+            <title id="circuitTitle">A 12-volt ideal source, a 6-ohm resistor and an ammeter wired in series.</title>
+            <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M49 69 V35 H127 M193 35 H271 V77 M271 107 V126 H49 V83"/>
+              <path d="M33 69 H65 M40 83 H58"/>
+              <rect x="127" y="28" width="66" height="14"/>
+              <circle cx="271" cy="92" r="15"/>
+            </g>
+            <g fill="currentColor" font-family="system-ui,sans-serif" font-size="14" text-anchor="middle">
+              <text x="271" y="97">A</text><text x="160" y="17" id="loadLabel">6 Ω</text>
+              <text x="85" y="81">12 V</text><text x="27" y="62">+</text><text x="27" y="98">−</text>
+            </g>
+          </svg>
+        </div>
+        <fieldset id="loads"><legend>Choose a resistance</legend>
+          <div class="choices"><label><input type="radio" name="res" value="3">3 Ω</label><label><input type="radio" name="res" value="6" checked>6 Ω</label><label><input type="radio" name="res" value="12">12 Ω</label><label><input type="radio" name="res" value="24">24 Ω</label></div>
+        </fieldset>
+        <button type="button" id="measure" disabled>Read the meter</button>
+        <p id="feedback" aria-live="polite">At 6 Ω, the meter reads 2.00 A. Try another load.</p>
+        <noscript>This experiment requires JavaScript. At 12 V, the current falls from 2 A to 1 A when resistance doubles from 6 Ω to 12 Ω.</noscript>
+      </div>
+    </section>
+    <section class="log" aria-labelledby="logTitle">
+      <div><h2 id="logTitle">Bench record</h2><p>Ideal source and meter. Lead resistance is taken as zero.</p></div>
+      <table><caption class="sr">Measured values for each resistance you have tried</caption><thead><tr><th>Supply</th><th>Resistance</th><th>Current</th></tr></thead><tbody id="records"><tr><td>12 V</td><td>6 Ω</td><td>2.00 A</td></tr></tbody></table>
+    </section>
+  </main>
+  <footer>
+    <a href="mailto:workshop-clientdesk@agentmail.to?subject=Technical%20lesson%20enquiry">Commission a lesson</a>
+    <a href="https://github.com/readyworkshop11/bench-notes">Source code</a>
+    <a href="https://openstax.org/books/college-physics-2e/pages/20-2-ohms-law-resistance-and-simple-circuits">Physics reference, OpenStax ↗</a>
+    <details><summary>Support this project</summary><p>Optional tips in USDC on Base</p><code>0xf19132F4d5f8aa6f0146B2E0929365167a9C3b7C</code></details>
+  </footer>
+</body></html>
